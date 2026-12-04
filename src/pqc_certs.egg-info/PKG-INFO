@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: pqc-certs
+Version: 0.1.0
+Summary: Post-quantum certificate generator and verifier (ML-DSA / SLH-DSA)
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: cryptography>=48.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"

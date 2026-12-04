@@ -1,0 +1,18 @@
+Done. Built the full project and verified it.
+What's there
+
+
+- src/pqc_certs/keys.py — ML-DSA-44/65/87 keygen, PEM/DER/raw I/O, encrypted keys, size inspection; SLH-DSA auto-detected if available.
+- src/pqc_certs/certs.py — signed JSON cert bundles, root/intermediate/leaf issuance, chain verification (signatures, DN linking, CA flags, path length, validity, self-signed root, revocation), PkiStore.
+- src/pqc_certs/backup.py — detect legacy cert locations, ZIP backup with manifest, safe restore (in-place or to a target).
+- src/pqc_certs/cli.py — init-ca, init-intermediate, issue-cert, verify, inspect, revoke, list, algorithms, backup, restore, menu.
+- src/pqc_certs/menu.py + root menu.py — the 12-option interactive menu (backup/restore/generate/verify/inspect/revoke/etc).
+- tests/test_pqc_certs.py — 16 tests, all passing (valid chain, tampering, expiry, mismatched keys, revocation, key/backup round-trips, CLI e2e).
+- README.md — install, usage, cert format, and how PQC differs from legacy X.509.
+Run it
+cd "/home/jay/Documents/Scripts/AI/Opencode/Projects/DESKTOP-APPS/Scripts/PYTHON/POST-QUANTUM-CERTIFICATES"
+source .venv/bin/activate
+python3 menu.py          # interactive menu
+pqc-certs --help         # CLI
+python -m pytest -q      # tests
+Note: your system cryptography 46 lacks ML-DSA, so the project uses a local .venv with cryptography 51 (installed editable as pqc-certs).
