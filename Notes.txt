@@ -1,5 +1,67 @@
-Done. Built the full project and verified it.
-What's there
+PQC By J~Net 2027
+jnetai.com
+
+
+chmod +x *.sh
+
+./setup.sh
+
+
+./start.sh
+
+Make the root CA 1st then the cet file!
+
+
+# The root...
+It will not touch or modify your live web server or active TLS configs—it only writes files inside your PKI store (/home/jay/Documents/Scripts/PYTHON/POST-QUANTUM-CERTIFICATES/pki) unless you manually copy or point a server config to them later. (Note: start.sh asked for sudo upfront, likely just to ensure directory permissions or system trust/OpenSSL access inside the wrapper script.)
+
+For Encrypt the new private key passphrase (root CA)? [y/N]:, press Enter (or type n) for a quick local/lab setup, or type y if you want extra protection on the root private key.
+
+Which to pick
+Press Enter or n (default): Leaves the root private key unencrypted on disk inside pki. Convenient for scripting, testing, and automated signing without typing a password every time—just keep permissions tight on that pki directory.
+
+Type y: Prompts you to set a passphrase for the root CA key. Safer if the directory is shared or backed up, though any future signing with this root key will require entering the passphrase.
+
+Quick sanity check on your inputs
+You entered 680 days for the Root CA validity (the default is 3650 days / ~10 years). Since your leaf cert earlier was 980 days, make sure your Root CA outlives any leaf certificates it signs, or generate a longer-lived Root CA if needed.
+
+Once option 4 finishes, check option 9 (List certificates in the store) to confirm the root certificate and key were created cleanly in pki.
+
+
+Select an option: 6
+
+Generate New Post-Quantum Certificate
+  Common name (CN) [service.internal]: jnetreloadedagain
+  Organization (O): jnetai.com
+  Available algorithms:
+    1) ML-DSA-44
+    2) ML-DSA-65 (default)
+    3) ML-DSA-87
+  Choose algorithm [ML-DSA-65]: 
+  Validity in days [365]: 980
+  Issuer (intermediate/root) [intermediate]: root
+Is the root key passphrase protected? [y/N]: N
+Encrypt the new private key passphrase (leaf)? [y/N]: N
+
+Certificate issued: CN=jnetreloadedagain, O=jnetai.com
+  Serial: 54CE61A8286403F0A2C2AFD41144B107
+  Valid to: 2029-08-10T05:10:20+00:00
+
+
+
+Go with ML-DSA-65 (option 2 or just press Enter for the default).
+
+It is the standard middle-ground choice for most leaf certificates—strong enough for long-term post-quantum security without inflating TLS handshake sizes unnecessarily.
+
+Option	Algorithm	NIST Security Level	Approx. Public Key / Signature Size	Best Use Case
+1	ML-DSA-44	Level 2 (roughly AES-128)	~1.3 KB / ~2.4 KB	High-frequency handshakes or bandwidth/size-constrained clients
+2	ML-DSA-65 (default)	Level 3 (roughly AES-192)	~1.95 KB / ~3.3 KB	General leaf certs, web services (yourhostname or domain / domain.com), balanced security and size
+3	ML-DSA-87	Level 5 (roughly AES-256)	~2.6 KB / ~4.6 KB	High-assurance CAs, signing keys, or long-lived roots/intermediates where max margin matters
+Practical notes for your setup
+Keep leaf and CA aligned: If your Intermediate/Root CA uses ML-DSA-65 or ML-DSA-87, leaf certs signed by it generally use ML-DSA-65 (or ML-DSA-87 if you want maximum security and don't care about slightly larger cert chains). Avoid signing a higher-security leaf with a lower-security CA in real deployments.
+
+Watch TLS handshake / header sizes: Post-quantum signatures are much larger than ECDSA/RSA, so certificate chains take more bytes on the wire—fine for local/lab or internal services, worth testing against reverse proxies (like Apache2/Nginx/Cloudflare) if exposed externally.
+
 
 
 - src/pqc_certs/keys.py — ML-DSA-44/65/87 keygen, PEM/DER/raw I/O, encrypted keys, size inspection; SLH-DSA auto-detected if available.
