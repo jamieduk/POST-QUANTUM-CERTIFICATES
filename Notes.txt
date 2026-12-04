@@ -1,5 +1,5 @@
 PQC By J~Net 2027
-jnetai.com
+domain.com
 
 
 chmod +x *.sh
@@ -31,8 +31,8 @@ Once option 4 finishes, check option 9 (List certificates in the store) to confi
 Select an option: 6
 
 Generate New Post-Quantum Certificate
-  Common name (CN) [service.internal]: jnetreloadedagain
-  Organization (O): jnetai.com
+  Common name (CN) [service.internal]: your-fqdn
+  Organization (O): domain.com
   Available algorithms:
     1) ML-DSA-44
     2) ML-DSA-65 (default)
@@ -43,7 +43,7 @@ Generate New Post-Quantum Certificate
 Is the root key passphrase protected? [y/N]: N
 Encrypt the new private key passphrase (leaf)? [y/N]: N
 
-Certificate issued: CN=jnetreloadedagain, O=jnetai.com
+Certificate issued: CN=your-fqdn, O=domain.com
   Serial: 54CE61A8286403F0A2C2AFD41144B107
   Valid to: 2029-08-10T05:10:20+00:00
 
